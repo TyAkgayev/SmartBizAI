@@ -760,7 +760,7 @@ export default function App() {
   const contactOffsetY = useRef(0);
 
   function handleNav(key) {
-    if (key === 'contact') {
+    if (['contact', 'how-it-works', 'services', 'why-us'].includes(key)) {
       scrollViewRef.current?.scrollTo({ y: contactOffsetY.current, animated: true });
     }
   }
