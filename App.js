@@ -396,7 +396,7 @@ function HowItWorksSection() {
 
 const PRICING = [
   {
-    name:  'Setup Fee',
+    name:  'Setup',
     sub:   'One-Time',
     icon:  '⚙️',
     desc:  'Discovery, planning, and system setup.',
@@ -437,7 +437,7 @@ function PricingSection() {
         Simple. Transparent. Results-Driven.
       </Text>
       <Text style={{ color: 'rgba(255,255,255,0.45)', fontSize: isDesktop ? 13 : 10, textAlign: 'center', marginBottom: isDesktop ? 32 : 10 }}>
-        All engagements begin with the one-time Setup Fee.
+        All engagements begin with a one-time setup.
       </Text>
 
       {/* Always 4 columns — compact on mobile */}
