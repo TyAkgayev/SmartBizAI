@@ -399,24 +399,18 @@ const PRICING = [
     name:  'Setup Fee',
     sub:   'One-Time',
     icon:  '⚙️',
-    price: '$1,499',
-    per:   '',
     desc:  'Discovery, planning, and system setup.',
   },
   {
     name:  'Bronze',
     sub:   'Essential',
     icon:  '⭐',
-    price: '$499',
-    per:   '/mo',
     desc:  'Core automations for lead response and follow-up.',
   },
   {
     name:     'Silver',
     sub:      'Growth',
     icon:     '🏅',
-    price:    '$999',
-    per:      '/mo',
     desc:     'Multi-channel automation and scheduling.',
     featured: true,
   },
@@ -424,8 +418,6 @@ const PRICING = [
     name:  'Gold',
     sub:   'Advanced',
     icon:  '👑',
-    price: '$1,999',
-    per:   '/mo',
     desc:  'Advanced systems, integrations, and ongoing optimization.',
   },
 ];
@@ -476,14 +468,6 @@ function PricingSection() {
             </View>
             <Text style={{ color: C.text, fontSize: isDesktop ? 18 : 12, fontWeight: '900', textAlign: 'center' }}>{p.name}</Text>
             <Text style={{ color: C.muted, fontSize: isDesktop ? 12 : 9, fontWeight: '600' }}>{p.sub}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 1 }}>
-              <Text style={{ color: C.green, fontSize: isDesktop ? 28 : 16, fontWeight: '900', letterSpacing: -0.5 }}>
-                {p.price}
-              </Text>
-              {p.per ? (
-                <Text style={{ color: C.muted, fontSize: isDesktop ? 13 : 9, marginBottom: isDesktop ? 4 : 2 }}>{p.per}</Text>
-              ) : null}
-            </View>
             <Text style={{ color: C.muted, fontSize: isDesktop ? 13 : 9, textAlign: 'center', lineHeight: isDesktop ? 18 : 13 }}>
               {p.desc}
             </Text>
