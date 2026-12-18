@@ -398,32 +398,34 @@ const PRICING = [
   {
     name:  'Setup',
     sub:   'One-Time',
-    icon:  '⚙️',
+    icon:  require('./assets/emblem-setup.png'),
     desc:  'Discovery, planning, and system setup.',
   },
   {
     name:  'Bronze',
     sub:   'Essential',
-    icon:  '⭐',
+    icon:  require('./assets/emblem-bronze.png'),
     desc:  'Core automations for lead response and follow-up.',
   },
   {
     name:     'Silver',
     sub:      'Growth',
-    icon:     '🏅',
+    icon:     require('./assets/emblem-silver.png'),
     desc:     'Multi-channel automation and scheduling.',
     featured: true,
   },
   {
     name:  'Gold',
     sub:   'Advanced',
-    icon:  '👑',
+    icon:  require('./assets/emblem-gold.png'),
     desc:  'Advanced systems, integrations, and ongoing optimization.',
   },
 ];
 
 function PricingSection() {
-  const { isDesktop, pad } = useLayout();
+  const { isDesktop, isTablet, pad } = useLayout();
+  const size = isDesktop ? 86 : 58;
+  const divider = { width: isDesktop ? 32 : 14, height: 1, backgroundColor: '#a8afb4' };
   return (
     <View style={{ backgroundColor: C.dark, paddingHorizontal: isDesktop ? pad : 10, paddingVertical: isDesktop ? 56 : 16 }}>
       <Text style={{
@@ -436,39 +438,45 @@ function PricingSection() {
       }}>
         Simple. Transparent. Results-Driven.
       </Text>
-      <Text style={{ color: 'rgba(255,255,255,0.45)', fontSize: isDesktop ? 13 : 10, textAlign: 'center', marginBottom: isDesktop ? 32 : 10 }}>
+      <Text style={{ color: 'rgba(255,255,255,0.45)', fontSize: isDesktop ? 13 : 10, textAlign: 'center', marginBottom: isDesktop ? 32 : 22 }}>
         All engagements begin with a one-time setup.
       </Text>
 
-      {/* Always 4 columns — compact on mobile */}
-      <View style={{ flexDirection: 'row', gap: isDesktop ? 12 : 6, alignItems: 'stretch' }}>
-        {PRICING.map((p, i) => (
-          <View key={i} style={{
-            flex: 1,
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: isTablet ? 12 : 10, rowGap: 20 }}>
+        {PRICING.map(p => (
+          <View key={p.name} style={{
+            flexBasis: isTablet ? '22%' : '46%',
+            flexGrow: 1,
             backgroundColor: C.white,
-            borderRadius: isDesktop ? 14 : 10,
-            padding: isDesktop ? 24 : 10,
+            borderRadius: 16,
+            paddingHorizontal: isDesktop ? 16 : 8,
+            paddingTop: isDesktop ? 23 : 17,
+            paddingBottom: isDesktop ? 22 : 16,
             alignItems: 'center',
-            gap: isDesktop ? 5 : 3,
-            borderWidth: p.featured ? 2 : 0,
-            borderColor: p.featured ? C.green : 'transparent',
+            gap: isDesktop ? 6 : 4,
+            borderWidth: 1,
+            borderColor: p.featured ? C.greenBright : C.white,
+            ...(Platform.OS === 'web' && {
+              backgroundImage: 'linear-gradient(#fff, #f4f5f6)',
+              boxShadow: p.featured ? '0 0 0 2px #23b45b, 0 0 15px #22c55e55' : 'none',
+            }),
           }}>
-            {/* Fixed-height badge row — keeps all cards' content vertically aligned */}
-            <View style={{ height: isDesktop ? 22 : 16, alignItems: 'center', justifyContent: 'center' }}>
-              {p.featured && (
-                <View style={{
-                  backgroundColor: C.green,
-                  borderRadius: 999,
-                  paddingHorizontal: isDesktop ? 10 : 6,
-                  paddingVertical: 2,
-                }}>
-                  <Text style={{ color: C.white, fontSize: isDesktop ? 10 : 8, fontWeight: '900' }}>POPULAR</Text>
-                </View>
-              )}
+            {p.featured && (
+              <View style={{
+                position: 'absolute', top: -10, backgroundColor: C.green,
+                borderRadius: 999, paddingHorizontal: 12, paddingVertical: 2,
+              }}>
+                <Text style={{ color: C.white, fontSize: 11, fontWeight: '900' }}>POPULAR</Text>
+              </View>
+            )}
+            <Image source={p.icon} style={{ width: size, height: size, borderRadius: size / 2, marginBottom: 4 }} />
+            <Text style={{ color: C.text, fontSize: isDesktop ? 23 : 18, fontWeight: '900' }}>{p.name}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: isDesktop ? 10 : 6 }}>
+              <View style={divider} />
+              <Text style={{ color: '#515867', fontSize: isDesktop ? 15 : 13, fontWeight: '600' }}>{p.sub}</Text>
+              <View style={divider} />
             </View>
-            <Text style={{ color: C.text, fontSize: isDesktop ? 18 : 12, fontWeight: '900', textAlign: 'center' }}>{p.name}</Text>
-            <Text style={{ color: C.muted, fontSize: isDesktop ? 12 : 9, fontWeight: '600' }}>{p.sub}</Text>
-            <Text style={{ color: C.muted, fontSize: isDesktop ? 13 : 9, textAlign: 'center', lineHeight: isDesktop ? 18 : 13 }}>
+            <Text style={{ color: '#4d5766', fontSize: isDesktop ? 15 : 13, textAlign: 'center', lineHeight: isDesktop ? 21 : 18 }}>
               {p.desc}
             </Text>
           </View>
