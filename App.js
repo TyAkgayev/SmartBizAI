@@ -121,119 +121,84 @@ function Navbar({ onNav }) {
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
 function Hero({ onNav }) {
-  const { isDesktop, isTablet, pad } = useLayout();
-  const H  = isDesktop ? 540 : isTablet ? 400 : 390;
-  const FS = isDesktop ? 50  : isTablet ? 34  : 23;
-  const LH = isDesktop ? 60  : isTablet ? 42  : 29;
+  const { isDesktop, isTablet, pad, w } = useLayout();
+  const green = '#0b3127';
+  const compactButton = w < 350 || (isTablet && w < 700);
+  const heading = {
+    fontSize: isDesktop ? 50 : isTablet ? 34 : Math.min(30, w * 0.066),
+    lineHeight: isDesktop ? 60 : isTablet ? 42 : Math.min(37, w * 0.084),
+    fontWeight: '900',
+    letterSpacing: -0.8,
+  };
 
   return (
-    <View style={{ height: H, backgroundColor: C.white, overflow: 'hidden' }}>
-
-      {/* Image — right half, full hero height */}
+    <View style={{
+      backgroundColor: green,
+      minHeight: isDesktop ? 540 : isTablet ? 400 : undefined,
+      paddingTop: isDesktop ? 49 : isTablet ? 32 : 0,
+      paddingBottom: isDesktop ? 45 : 24,
+      paddingLeft: pad,
+      paddingRight: isTablet ? '49%' : pad,
+    }}>
       <Image
         source={require('./assets/hero_mod.png')}
-        style={{
-          position: 'absolute',
-          right: 0,
-          top: 0,
-          width: isDesktop ? '46%' : '50%',
-          height: H,
-        }}
         resizeMode="cover"
+        style={{
+          position: 'absolute', top: 0, right: 0,
+          width: '49%', height: isTablet ? '100%' : w * 0.52,
+          ...(Platform.OS === 'web' && { clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }),
+        }}
       />
-
-      {/* Gradient fade: white → transparent over image's left edge */}
-      <View
-        pointerEvents="none"
-        style={[{
-          position: 'absolute',
-          top: 0,
-          left: isDesktop ? '54%' : '50%',
-          width: isDesktop ? 160 : 70,
-          height: H,
-          zIndex: 3,
-        }, Platform.OS === 'web' ? {
-          background: 'linear-gradient(to right, white, transparent)',
-        } : {}]}
-      />
-
-      {/* Heading + subtext — left side */}
       <View style={{
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        width: isDesktop ? '54%' : '46%',
-        paddingLeft: pad,
-        paddingTop: isDesktop ? 72 : isTablet ? 36 : 20,
-        paddingRight: isDesktop ? 48 : 8,
+        justifyContent: 'center',
+        minHeight: isTablet ? undefined : w * 0.52,
+        width: isTablet ? '100%' : '52%',
       }}>
-        <Text style={{
-          color: C.text,
-          fontSize: FS,
-          fontWeight: '900',
-          lineHeight: LH,
-          letterSpacing: -0.8,
-        }}>
+        <Text style={[heading, { color: C.white }]}>
           Your Business{'\n'}Already Works.
         </Text>
-        <Text style={{
-          color: C.green,
-          fontSize: FS,
-          fontWeight: '900',
-          lineHeight: LH,
-          letterSpacing: -0.8,
-          marginBottom: isDesktop ? 14 : 8,
-        }}>
+        <Text style={[heading, { color: '#87e7a2' }]}>
           We Help It{'\n'}Move Faster.
         </Text>
-        <Text style={{
-          color: C.muted,
-          fontSize: isDesktop ? 15 : isTablet ? 13 : 11,
-          lineHeight: isDesktop ? 26 : isTablet ? 20 : 16,
-        }}>
+      </View>
+      <Text style={{
+        color: '#deebe5',
+        marginTop: isDesktop ? 14 : 16,
+        marginRight: isDesktop ? 32 : isTablet ? 16 : 0,
+        marginBottom: isDesktop ? 28 : 20,
+        fontSize: isDesktop ? 15 : 14,
+        lineHeight: isDesktop ? 26 : 21,
+      }}>
           From lead response to scheduling, customer follow-up, and internal admin—
           we build practical AI systems that save your team time, reduce repetitive work,
           and keep your business moving.
-        </Text>
-      </View>
-
-      {/* CTA button + badge — text column width on desktop, full width on mobile */}
-      <View style={{
-        position: 'absolute',
-        bottom: isDesktop ? 32 : 12,
-        left: pad,
-        ...(isDesktop ? { width: '52%' } : { right: pad }),
-        zIndex: 10,
-        gap: 10,
-      }}>
-        <TouchableOpacity
-          onPress={() => onNav('contact')}
-          style={[{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 12,
-            borderRadius: 10,
-            paddingHorizontal: isDesktop ? 22 : 16,
-            paddingVertical: isDesktop ? 16 : 10,
-          }, Platform.OS === 'web' && isDesktop
-            ? { background: `linear-gradient(to right, ${C.green} 50%, transparent 100%)` }
-            : { backgroundColor: C.green }
-          ]}
-        >
-          <Text style={{ fontSize: isDesktop ? 20 : 18, flexShrink: 0 }}>📅</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={{ color: C.white, fontWeight: '900', fontSize: isDesktop ? 16 : 14 }}>
-              Let's Talk About Your Business
-            </Text>
-            <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: isDesktop ? 13 : 11 }}>
-              Book a Free 5-Minute Call
-            </Text>
-          </View>
-        </TouchableOpacity>
-
-
-      </View>
-
+      </Text>
+      <TouchableOpacity
+        accessibilityRole="button"
+        onPress={() => onNav('contact')}
+        style={{
+          marginTop: 'auto', width: '100%', maxWidth: isTablet ? 360 : undefined,
+          flexDirection: 'row', alignItems: 'center', gap: isDesktop ? 12 : compactButton ? 5 : 8,
+          borderRadius: 10, backgroundColor: C.white,
+          paddingHorizontal: isDesktop ? 22 : compactButton ? 9 : 12, paddingVertical: isDesktop ? 16 : 13,
+        }}
+      >
+        {Platform.OS === 'web' ? (
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke={green} strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M3 10H21 M7 3V7 M17 3V7 M9 15L11 17L15 13" />
+          </svg>
+        ) : <Text>📅</Text>}
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: green, fontWeight: '900', fontSize: isDesktop ? 16 : compactButton ? 13 : 14 }}>
+            Let's Talk About Your Business
+          </Text>
+          <Text style={{ color: '#386a56', fontSize: isDesktop ? 13 : 12 }}>
+            Book a Free 5-Minute Call
+          </Text>
+        </View>
+        <Text style={{ color: green, fontSize: 24 }}>→</Text>
+      </TouchableOpacity>
     </View>
   );
 }
